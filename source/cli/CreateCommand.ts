@@ -110,7 +110,7 @@ export class CreateCommand {
     const { native, locale, dir: _dir, ...source } = yaml.load(fs.readFileSync(file, 'utf8')) ?? {}
     const contexts = this.translationService.contextManagerInstance.getAllContextEntries(dir)
     const entries = this.translationService.extractEntries(source)
-      .map(entry => ({ ...entry, context: contexts[entry.key]?.input }))
+      .map(entry => ({ ...entry, context: contexts[entry.key]?.context }))
 
     logger.log(`Found ${entries.length} entries to translate in ${file}`)
 

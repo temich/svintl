@@ -173,7 +173,7 @@ export class SyncCommand {
       }
     }
 
-    const rootEntries = sourceEntries.map(entry => ({ ...entry, context: savedContexts[entry.key]?.input }))
+    const rootEntries = sourceEntries.map(entry => ({ ...entry, context: savedContexts[entry.key]?.context }))
 
     const root = Promise.all(targetLocales.map(async targetLang => {
       logger.log(`Syncing ${sourceEntries.length} entries to "${targetLang}"...`)
@@ -210,7 +210,7 @@ export class SyncCommand {
         const { native: _native, locale: _locale, dir: _partitionDir, ...partitionSource } = yaml.load(fs.readFileSync(partitionSourceFile, 'utf8')) ?? {}
         const partitionSavedContexts = this.translationService.contextManagerInstance.getAllContextEntries(partitionI18nDir)
         const partitionEntries = this.translationService.extractEntries(partitionSource)
-          .map(entry => ({ ...entry, context: partitionSavedContexts[entry.key]?.input }))
+          .map(entry => ({ ...entry, context: partitionSavedContexts[entry.key]?.context }))
 
         for (const targetLang of targetLocales) {
           logger.log(`Syncing ${partitionEntries.length} entries for partition "${mountName}" to "${targetLang}"...`)
