@@ -42,5 +42,12 @@ Feature: Create command
     And I run `npx intl mount foo ./src/foo`
     And I run `npx intl add --from strings.yaml`
     And I run `npx intl create es-ES`
-    Then the file `src/lib/intl/es-ES.yaml` matches `^  home: /home/$`
-    And the file `src/foo/es-ES.yaml` matches `^policy: /privacy/$`
+    Then the file `src/lib/intl/es-ES.yaml` contains:
+      """
+      example:
+        home: /home/
+      """
+    And the file `src/foo/es-ES.yaml` contains:
+      """
+      policy: /privacy/
+      """

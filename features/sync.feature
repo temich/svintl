@@ -50,5 +50,12 @@ Feature: Sync command
     And I run `npx intl mount foo ./src/foo`
     And I run `npx intl add --from strings.yaml`
     And I run `npx intl sync en-US`
-    Then the file `src/lib/intl/pt-BR.yaml` matches `^  home: /home/$`
-    And the file `src/foo/pt-BR.yaml` matches `^policy: /privacy/$`
+    Then the file `src/lib/intl/pt-BR.yaml` contains:
+      """
+      example:
+        home: /home/
+      """
+    And the file `src/foo/pt-BR.yaml` contains:
+      """
+      policy: /privacy/
+      """
