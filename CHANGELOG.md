@@ -1,3 +1,10 @@
+## [1.22.2](https://github.com/temich/svintl/compare/v1.22.1...v1.22.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **cli:** create and sync send each key's context, not its input, to the translator ([eff62dc](https://github.com/temich/svintl/commit/eff62dc72e071ec826dfcf4cc13de61bac0bcca8))
+
 ## [1.22.1](https://github.com/temich/svintl/compare/v1.22.0...v1.22.1) (2026-11-07)
 
 
