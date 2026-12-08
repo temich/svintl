@@ -34,3 +34,28 @@ Feature: Sync command
       """
       native: Português
       """
+
+  Scenario: Sync keeps URL paths a key context forbids translating
+    Given a file `strings.yaml`:
+      """
+      example.home:
+        value: /home/
+        context: URL path of the home page; a constant, never translate, copy verbatim
+      foo/policy:
+        value: /privacy/
+        context: URL path of the privacy policy page; a constant, never translate, copy verbatim
+      """
+    When I run `npx intl hola`
+    And I run `npx intl create pt-BR`
+    And I run `npx intl mount foo ./src/foo`
+    And I run `npx intl add --from strings.yaml`
+    And I run `npx intl sync en-US`
+    Then the file `src/lib/intl/pt-BR.yaml` contains:
+      """
+      example:
+        home: /home/
+      """
+    And the file `src/foo/pt-BR.yaml` contains:
+      """
+      policy: /privacy/
+      """
