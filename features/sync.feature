@@ -59,3 +59,22 @@ Feature: Sync command
       """
       policy: /privacy/
       """
+
+  Scenario: Syncing a single key follows its context
+    Given a file `strings.yaml`:
+      """
+      example.home:
+        value: Home
+        context: Brand name of the product; never translate, copy verbatim
+      foo/policy:
+        value: Privacy
+        context: Brand name of the product; never translate, copy verbatim
+      """
+    When I run `npx intl hola`
+    And I run `npx intl create pt-BR`
+    And I run `npx intl mount foo ./src/foo`
+    And I run `npx intl add --from strings.yaml`
+    And I run `npx intl sync en-US example.home`
+    And I run `npx intl sync en-US foo/policy`
+    Then the file `src/lib/intl/pt-BR.yaml` matches `^  home: Home$`
+    And the file `src/foo/pt-BR.yaml` matches `^policy: Privacy$`

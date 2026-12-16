@@ -96,13 +96,14 @@ export class SyncCommand {
     const systemPrompt = this.translationService.buildSystemPrompt({ mode: 'jsonObject', i18nPath })
 
     const projectContext = this.translationService.getGlobalProjectContext(i18nPath)
+    const savedContexts = this.translationService.contextManagerInstance.getAllContextEntries(i18nDir)
 
     try {
       const translations = await this.translationService.translateWithOpenAI(
         sourceValue!,
         targetLocales,
         systemPrompt,
-        undefined,
+        savedContexts[specificKey]?.context,
         projectContext
       )
 
