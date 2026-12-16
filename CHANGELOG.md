@@ -1,3 +1,10 @@
+## [1.22.3](https://github.com/temich/svintl/compare/v1.22.2...v1.22.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **cli:** sync of a single key sends its context ([604af5e](https://github.com/temich/svintl/commit/604af5e6a46fc6df0e53880a2d4e5f85ec0b26fe))
+
 ## [1.22.2](https://github.com/temich/svintl/compare/v1.22.1...v1.22.2) (2026-12-08)
 
 
